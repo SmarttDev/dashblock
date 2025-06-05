@@ -68,7 +68,7 @@ export const fetchTopContracts = cache(
 
               fullTokenName = `${tokenName} (${tokenSymbol})`
             } catch (error) {
-              console.warn('Error reading contract name for :', address)
+              console.warn('Error reading contract name for :', address, error)
             }
 
             return { address, txCount, name: fullTokenName }

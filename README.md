@@ -15,7 +15,7 @@ This project is a web application that provides analytics for Ethereum blockchai
 - **API Integration**: Alchemy API for blockchain data
 - **Visualization**: Recharts, D3.js
 - **State Management**: React Hooks
-- **Testing**: Jest, Playwright for E2E testing
+- **Testing**: Jest for unit testing, Playwright for E2E testing
 
 ## Project Structure
 
@@ -49,6 +49,44 @@ This project is a web application that provides analytics for Ethereum blockchai
    - ERC20 token balances with pricing
    - NFT collection display
    - Transaction history
+
+## Testing
+
+### Unit Tests
+
+The project uses Jest and React Testing Library for unit testing components and functionality.
+
+#### Running Tests
+
+```bash
+pnpm test
+```
+
+To run a specific test file:
+
+```bash
+pnpm test -- __tests__/components/AddressSearch.test.tsx
+```
+
+#### Test Structure
+
+Tests are organized in the `__tests__` directory, mirroring the structure of the `src` directory:
+
+```
+__tests__/
+├── components/        # Tests for React components
+│   └── AddressSearch.test.tsx
+└── hooks/            # Tests for custom hooks
+```
+
+#### Example Test: AddressSearch Component
+
+The AddressSearch component test verifies:
+
+1. The component renders correctly with input field and search button
+2. Error handling for empty or invalid Ethereum addresses
+3. Navigation to the correct address page when a valid address is submitted
+4. Error message clearing when the user starts typing after an error
    - Address overview with balance and transaction count
 
 ## Core Components

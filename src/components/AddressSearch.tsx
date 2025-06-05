@@ -46,7 +46,7 @@ export default function AddressSearch() {
             }}
           />
           {!isValid && (
-            <p className="mt-1 text-sm text-destructive">Please enter a valid Ethereum address</p>
+            <p className="text-destructive mt-1 text-sm">Please enter a valid Ethereum address</p>
           )}
         </div>
         <Button type="submit" className="whitespace-nowrap">

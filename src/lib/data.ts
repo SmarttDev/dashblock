@@ -1,5 +1,5 @@
 import { cache } from 'react'
-import { createPublicClient, http } from 'viem'
+import { Block, createPublicClient, http } from 'viem'
 import { mainnet } from 'viem/chains'
 
 export const ETHERSCAN_API_URL = 'https://api.etherscan.io/v2/api'
@@ -164,7 +164,7 @@ export const getTransactionsPerSecond = cache(async () => {
     }
 
     // Fetch the sample blocks
-    const blockPromises: Promise<any>[] = sampleBlockNumbers.map((blockNumber) =>
+    const blockPromises: Promise<Block>[] = sampleBlockNumbers.map((blockNumber) =>
       client.getBlock({
         blockNumber,
         includeTransactions: true,

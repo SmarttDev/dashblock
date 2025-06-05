@@ -1,7 +1,7 @@
 'use server'
 
 import { cache } from 'react'
-import { client, delay, RPC_CALL_DELAY } from '@/lib/data'
+import { client } from '@/lib/data'
 
 export interface Wallet {
   address: string

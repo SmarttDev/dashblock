@@ -1,6 +1,6 @@
 import React from 'react'
 import AddressSearch from '@/components/AddressSearch'
-import AddressOverview from '@/components/AddressOverview'
+// import AddressOverview from '@/components/AddressOverview'
 
 export default function AddressPage() {
   return (

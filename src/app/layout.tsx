@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description: 'On-chain metrics and portfolio analytics for Ethereum wallets',
 }
 
-import { ThemeToggle } from "@/components/ThemeToggle"
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans`}>
-        <div className="absolute top-4 right-4 z-50">
+        <div className="absolute right-4 top-4 z-50">
           <ThemeToggle />
         </div>
         {children}

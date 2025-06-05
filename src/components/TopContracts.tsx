@@ -13,7 +13,10 @@ interface TopContractsProps {
 }
 
 export default function TopContracts({ initialData }: TopContractsProps) {
-  const { contracts, isLoading, error } = useTopContracts({ limitBlocks: DEFAULT_LAST_BLOCKS, initialData })
+  const { contracts, isLoading, error } = useTopContracts({
+    limitBlocks: DEFAULT_LAST_BLOCKS,
+    initialData,
+  })
 
   if (isLoading) {
     return (

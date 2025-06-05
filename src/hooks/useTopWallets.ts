@@ -27,7 +27,7 @@ export function useTopWallets({
     if (initialData) {
       return
     }
-    
+
     const initData = async () => {
       try {
         const result = await fetchTopWallets({ limitBlocks, topWallets })

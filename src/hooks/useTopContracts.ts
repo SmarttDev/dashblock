@@ -27,7 +27,7 @@ export function useTopContracts({
     if (initialData) {
       return
     }
-    
+
     const initData = async () => {
       try {
         const result = await fetchTopContracts({ limitBlocks, topK })
