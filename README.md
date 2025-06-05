@@ -1,39 +1,160 @@
-### Objective
-Your assignment is to implement an analytics dashboard using React, Next.js and/or Typescript to illustrate on-chain metrics and portfolio analytics for given wallet addresses on Ethereum. The dashboard should be a seamless user journey highlighting metrics and network growth through sleek visualizations.
+# Ethereum Analytics Dashboard - Technical Documentation
 
-## Brief
-Similar to tools such as Dune Analytics, GrowThePie, and Etherscan - please provide a high-level overview of network analytics as well as wallet information to help a new user understand the health of the network as well as make informed decisions. Feel free to use open-source RPC endpoints such as Ankr/Alchemy as well as isolate the data you are processing to a small block range. The tasks below outline what we are looking for!
+## Project Overview
 
-## Tasks
-* The Application should provide users with a homepage that highlights some network stats for example you could show:
-  * Most Recent Block
-  * Top Smart Contracts
-  * Top Wallets
-  * Number of Transaction Growth over Time
-  * Recent Transactions
-* Then for an address specific page, you could show:
-  * ERC20 Balances
-  * NFTs
-  * Recent Transactions
-  * Transaction history
-* Feel free to explore different avenues in your approach to this problem. We are not looking for all specific points above to be completed but more of a smooth user journey that demos your vision. 
+This project is a web application that provides analytics for Ethereum blockchain data, including network statistics and wallet-specific information. It's built with modern web technologies and follows best practices for React, Next.js, and TypeScript development.
 
-## Deliverables
-Make sure to include all source code in the repository. To make reviewing easier, include a compiled version of your assignment in a folder named public.
+## Tech Stack
 
-## Evaluation Criteria
-* React/Next/Typescript best practices
-* We're looking for you to produce working code, with enough room to demonstrate how to structure components in a small program.
-* Show us your work through your commit history
-* Completeness: did you complete the features?
-* Correctness: does the functionality act in sensible, thought-out ways?
-* Maintainability: is it written in a clean, maintainable way?
-* Testing: is the system adequately tested? are you using Cypress or Playwright?
+- **Frontend Framework**: Next.js 15.3.3 (React 19)
+- **Language**: TypeScript
+- **Styling**: TailwindCSS 4
+- **UI Components**: Custom components with Radix UI primitives
+- **Data Fetching**: React Server Actions
+- **Blockchain Interaction**: Viem, Ethers.js
+- **API Integration**: Alchemy API for blockchain data
+- **Visualization**: Recharts, D3.js
+- **State Management**: React Hooks
+- **Testing**: Jest, Playwright for E2E testing
 
-## CodeSubmit
-Please organize, design, test and document your code as if it were going into production - then push your changes to the master branch. After you have pushed your code, you may submit the assignment on the assignment page.
+## Project Structure
 
-All the best and happy coding,
+```
+/
+├── public/             # Static assets and compiled version
+├── src/
+│   ├── app/            # Next.js app router pages
+│   ├── components/     # React components
+│   ├── hooks/          # Custom React hooks
+│   ├── lib/            # Utility functions and server actions
+│   │   ├── actions/    # React Server Actions
+│   │   └── data.ts     # Blockchain client setup
+│   ├── styles/         # Global styles
+│   └── types/          # TypeScript type definitions
+├── package.json        # Dependencies and scripts
+├── next.config.ts      # Next.js configuration
+└── tsconfig.json       # TypeScript configuration
+```
 
-The Provable Team
+## Key Features
 
+1. **Network Analytics Dashboard**
+
+   - Recent blocks and transactions
+   - Network statistics
+   - Top wallets and smart contracts
+   - Transaction growth visualization
+
+2. **Address-specific Analytics**
+   - ERC20 token balances with pricing
+   - NFT collection display
+   - Transaction history
+   - Address overview with balance and transaction count
+
+## Core Components
+
+### Data Fetching
+
+The application uses React Server Actions for data fetching, which provides several benefits:
+
+- Server-side execution for better performance
+- Built-in caching with the React cache function
+- Type safety with TypeScript
+
+Example server action:
+
+```typescript
+// src/lib/actions/getAddressInfos.ts
+export const getAddressInfos = cache(async (address: `0x${string}`): Promise<AddressInfos> => {
+  try {
+    const [balance, txCount] = await Promise.all([
+      client.getBalance({ address }),
+      client.getTransactionCount({ address }),
+    ])
+    return { balance, txCount }
+  } catch (error) {
+    console.warn(error)
+    return { balance: 0n, txCount: 0 }
+  }
+})
+```
+
+### Blockchain Client
+
+The application uses Viem as the primary Ethereum client library:
+
+```typescript
+// src/lib/data.ts
+export const client = createPublicClient({
+  chain: mainnet,
+  transport: http(ALCHEMY_ETH_NODE_URL + alchemyApiKey),
+})
+```
+
+### Data Hooks
+
+Custom hooks manage data fetching and state for components:
+
+```typescript
+// src/hooks/useAddressData.ts
+export function useAddressData(address: `0x${string}`): AddressData {
+  // Implementation that fetches and manages address data
+}
+```
+
+## API Integration
+
+The application integrates with several Alchemy API endpoints:
+
+1. **Token Data**: Fetches ERC20 token balances for addresses
+2. **NFT Data**: Retrieves NFT collections owned by addresses
+3. **Transaction Data**: Gets transaction history for addresses
+4. **Network Data**: Fetches network statistics and block information
+
+## Type Safety
+
+TypeScript is used throughout the application to ensure type safety. Key types include:
+
+- Blockchain data types (transactions, blocks, addresses)
+- API response types for external services
+- Component prop types
+- State management types
+
+## Performance Considerations
+
+1. **Server-side Rendering**: Critical data is fetched on the server using React Server Components and Server Actions
+2. **Caching**: Data fetching functions use React's cache function to prevent redundant API calls
+3. **Image Optimization**: Next.js Image component is used for optimized image loading
+4. **Pagination**: Large datasets are paginated to improve loading times
+
+## Testing
+
+The project includes:
+
+- Unit tests with Jest
+- End-to-end tests with Playwright
+
+## Development Workflow
+
+1. **Local Development**: `npm run dev` (uses Next.js with Turbopack)
+2. **Building**: `npm run build`
+3. **Production Start**: `npm run start`
+4. **Linting**: `npm run lint`
+5. **Formatting**: `npm run format`
+6. **Testing**: `npm run test` (unit tests) or `npm run test:e2e` (end-to-end tests)
+
+## Environment Variables
+
+Required environment variables:
+
+- `ALCHEMY_API_KEY`: API key for Alchemy services
+- `ETHERSCAN_API_KEY`: API key for Etherscan (optional)
+
+## Future Improvements
+
+1. **Enhanced Caching**: Implement more sophisticated caching strategies
+2. **Real-time Updates**: Add WebSocket connections for real-time blockchain data
+3. **More Visualizations**: Expand the data visualization capabilities
+4. **Token Price History**: Add historical price data for tokens
+5. **Gas Fee Estimator**: Add gas fee estimation tools
+6. **Multi-chain Support**: Extend support to other EVM-compatible blockchains
